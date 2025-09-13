@@ -32,7 +32,7 @@
 #define NETLINK_SOCKEV		23	/* Socket Administrative Events */
 #define NETLINK_INET_DIAG	NETLINK_SOCK_DIAG
 
-#ifdef CONFIG_E404_OPLUS
+#ifdef CONFIG_OPLUS_PORT
 #define NETLINK_OPLUS_NWPOWERSTATE      36
 #define NETLINK_OPLUS_IPV6_RTO  42
 #define MAX_LINKS 44
