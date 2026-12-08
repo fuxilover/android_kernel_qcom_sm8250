@@ -54,12 +54,13 @@ jobs:
           ARGS="O=out ARCH=arm64 CROSS_COMPILE=${GCC_PREFIX} CROSS_COMPILE_ARM32=arm-linux-gnueabi- CROSS_COMPILE_COMPAT=arm-linux-gnueabi- KCFLAGS=-Wno-error"
 
           make $ARGS "${{ github.event.inputs.defconfig }}"
-          grep -E '^CONFIG_KSU|^CONFIG_KALLSYMS|^CONFIG_ZRAM|^CONFIG_HZ|^CONFIG_DEFAULT_BBR|^CONFIG_F2FS_FS_' out/.config
+          grep -E '^CONFIG_KSU|^CONFIG_KALLSYMS|^CONFIG_ZRAM|^CONFIG_HZ|^CONFIG_DEFAULT_BBR|^CONFIG_F2FS_FS_|^CONFIG_NOMOUNT' out/.config
           grep -q '^CONFIG_KALLSYMS_ALL=y' out/.config
           grep -q '^CONFIG_ZRAM_WRITEBACK=y' out/.config
           grep -q '^CONFIG_HZ_300=y' out/.config
           grep -q '^CONFIG_DEFAULT_BBR=y' out/.config
           grep -q '^CONFIG_F2FS_FS_COMPRESSION=y' out/.config
+          grep -q '^CONFIG_NOMOUNT=y' out/.config
 
           make -j"$(nproc)" $ARGS dtbs
           make -j"$(nproc)" $ARGS 2>&1 | tee compile.log
