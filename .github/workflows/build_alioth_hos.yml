@@ -55,6 +55,7 @@ jobs:
 
           make $ARGS "${{ github.event.inputs.defconfig }}"
           grep -E '^CONFIG_KSU|^CONFIG_KALLSYMS' out/.config
+          grep -q '^CONFIG_KALLSYMS_ALL=y' out/.config
 
           make -j"$(nproc)" $ARGS dtbs
           make -j"$(nproc)" $ARGS 2>&1 | tee compile.log
