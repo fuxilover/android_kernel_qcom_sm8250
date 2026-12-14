@@ -1,4 +1,4 @@
-name: Build Alioth HyperOS Kernel (ReSukiSU + SUSFS v2.4.0)
+name: Build Alioth HyperOS Kernel (KernelSU v1.0.3 + SUSFS v1.5.5)
 
 on:
   workflow_dispatch:
@@ -20,10 +20,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout kernel and submodules
+      - name: Checkout kernel
         uses: actions/checkout@v4
         with:
-          submodules: recursive
           fetch-depth: 0
 
       - name: Install build dependencies
@@ -68,7 +67,7 @@ jobs:
           test -f out/arch/arm64/boot/Image
           grep -q '^CONFIG_KSU=y' out/.config
           grep -q '^CONFIG_KSU_SUSFS=y' out/.config
-          grep -q 'SUSFS_VERSION: v2.4.0' compile.log
+          grep -q 'SUSFS_VERSION: v1.5.5' compile.log
 
           DTS_OUT=out/arch/arm64/boot/dts/vendor/qcom
           cat "$DTS_OUT/kona.dtb" "$DTS_OUT/kona-v2.dtb" "$DTS_OUT/kona-v2.1.dtb" > dtb.img
