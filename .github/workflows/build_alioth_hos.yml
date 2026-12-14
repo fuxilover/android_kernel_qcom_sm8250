@@ -1,4 +1,4 @@
-name: Build Alioth HyperOS Kernel (KernelSU v1.0.3 + SUSFS v1.5.5)
+name: Build Alioth HyperOS Kernel (KernelSU v1.0.3 + SUSFS v1.5.5 + Stock CPU Freq)
 
 on:
   workflow_dispatch:
@@ -74,7 +74,7 @@ jobs:
           python3 scripts/ufdt/libufdt/utils/src/mkdtboimg.py create dtbo.img --page_size=4096 "$DTS_OUT"/*.dtbo
           cp out/arch/arm64/boot/Image ./
 
-          ZIP_NAME="butterflies-alioth-hos-susfs-${BUILD_TIME}.zip"
+          ZIP_NAME="butterflies-alioth-hos-susfs-stockfreq-${BUILD_TIME}.zip"
           zip -r "$ZIP_NAME" Image dtb.img dtbo.img
           echo "FINAL_ZIP=$ZIP_NAME" >> "$GITHUB_ENV"
           ls -lh Image dtb.img dtbo.img "$ZIP_NAME"
@@ -83,7 +83,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: alioth-hos-susfs-${{ env.BUILD_TIME || github.run_number }}
+          name: alioth-hos-susfs-stockfreq-${{ env.BUILD_TIME || github.run_number }}
           path: |
             compile.log
             *.zip
